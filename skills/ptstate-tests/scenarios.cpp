@@ -61,7 +61,9 @@ void work(long n = 100) {
 #ifdef _OPENMP
 // Not inlined on purpose: with Clang and icpx, a parallel region with a num_threads clause fails after
 // omp_pause_resource_all(omp_pause_hard) if it is compiled into the function that called the pause, because
-// that function keeps using the thread number that it obtained from the runtime before the pause.
+// that function keeps using the thread number that it obtained from the runtime before the pause. With Clang,
+// the scenario omp_pause also crashes if the library executes a critical construct in both regions; this is a
+// defect of the runtime (LLVM issue 154201), not of the library.
 [[gnu::noinline]] void omp_region(int threads) {
 #pragma omp parallel num_threads(threads)
   work();

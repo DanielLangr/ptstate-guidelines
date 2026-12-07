@@ -55,6 +55,9 @@ that point, including the main thread. This is intended: nothing guarantees that
 
 ## Reading a failure
 
+- A crash in `omp_pause` only with Clang, in a library that has `critical` constructs: the runtime of Clang
+  fails in a critical section that ran before a hard pause and runs again after it (LLVM issue 154201). This
+  is not a defect of the library; leave the scenario out of the runs with Clang.
 - "state(s) not released" in `omp_*` only with GCC: the state is released by a thread-exit hook, and the
   workers of libgomp never end (L4).
 - Not released in `tbb_pool`: the same for pool workers, or per-thread finalize calls tied to threads

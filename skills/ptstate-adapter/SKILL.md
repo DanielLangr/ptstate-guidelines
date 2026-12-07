@@ -44,12 +44,21 @@ Only where resources held by worker threads must be released before the process 
 `omp_pause_resource_all(omp_pause_hard)` ends the workers of the OpenMP runtimes, and `tbb::finalize` those
 of oneTBB. Their thread-exit hooks then run at that point.
 
-After a hard pause, execute OpenMP constructs only in functions that are not inlined into the function that
-called the pause. With Clang and icpx, a parallel region with a `num_threads` clause that follows the pause
-in the same function (also after inlining) makes the process crash or hang, because the function keeps using
-a thread number that it obtained from the runtime before the pause. Call the pause from a function of its
-own and mark the functions that use OpenMP afterwards as not inlined (`[[gnu::noinline]]`), or keep them in
-another translation unit.
+Place a hard pause where the process no longer uses OpenMP. The pause shuts the runtime down, and code that
+used OpenMP before it can fail after it:
+
+- With Clang and icpx, a parallel region with a `num_threads` clause that follows the pause in the same
+  function (also after inlining) makes the process crash or hang, because the function keeps using a thread
+  number that it obtained from the runtime before the pause.
+- With Clang, a `critical` construct that was executed before the pause crashes when it is executed again
+  after it, and `omp_get_thread_num()` crashes when it is called after the pause before the next parallel
+  region. Both happen in any function, and the first one also concerns the libraries that the program
+  calls (LLVM issue 154201, open in December 2026).
+
+If OpenMP must be used after a hard pause: call the pause from a function of its own; mark the functions
+that use OpenMP afterwards as not inlined (`[[gnu::noinline]]`) or keep them in another translation unit;
+let a parallel region be the first use of OpenMP after the pause; and run the code that follows the pause in
+the tests with every toolchain.
 
 ## Exit paths (P3)
 

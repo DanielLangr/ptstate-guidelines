@@ -40,7 +40,8 @@ reused for unrelated work, and never end before the process exits.
   `ptstate-adapter`.
 - P3 Finalize a library only when all its users are joined or idle; otherwise do not finalize.
 - P4 End worker threads at a defined point with `omp_pause_resource_all(omp_pause_hard)` or `tbb::finalize`.
-  After a hard pause, run OpenMP constructs only in functions that are not inlined into the one that called it.
+  Place a hard pause after the last use of OpenMP; code that uses OpenMP after it can crash. Skill
+  `ptstate-adapter`.
 - P5 Set rounding mode, signal mask, and similar state in the threads that need it, at the start of each
   region or task.
 
