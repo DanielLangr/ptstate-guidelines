@@ -32,7 +32,7 @@ RULES = [
     ("P1", "Call required per-thread functions at the boundaries of API-level threads", ["F5.3", "F5.4", "F5.9"]),
     ("P2", "Wrap a library with per-thread functions in an adapter", ["F6.2", "F6.3"]),
     ("P3", "Finalize libraries only when their precondition holds", ["F5.10", "F5.12"]),
-    ("P4", "Use the means of the runtime to end its threads at a defined point", ["F1.4", "F1.6"]),
+    ("P4", "Use the means of the runtime to end its threads at a defined point", ["F1.4", "F1.6", "F1.7", "F1.8"]),
     ("P5", "Set per-thread execution state in the threads that need it", ["F8.1", "F8.2"]),
     ("T1", "Test with more than one OpenMP runtime", ["F1.2", "F1.3", "F1.5", "F7.2", "F8.2"]),
     ("T2", "Include the scenarios in which per-thread state fails", ["F5.1", "F5.3", "F5.5", "F5.8", "F5.11"]),
