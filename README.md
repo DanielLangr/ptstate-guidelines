@@ -1,5 +1,11 @@
 # ptstate-guidelines
 
+![Language: C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?logo=cplusplus&logoColor=white)
+![Platform: Linux](https://img.shields.io/badge/Platform-Linux-555555?logo=linux&logoColor=white)
+![Format: AGENTS.md | Agent Skills](https://img.shields.io/badge/Format-AGENTS.md_%7C_Agent_Skills-2496ED)
+[![License: MIT-0](https://img.shields.io/badge/License-MIT--0-yellow)](LICENSE)
+![Focus: Per-thread state | Threading APIs | AI coding agents](https://img.shields.io/badge/Focus-Per--thread_state_%7C_Threading_APIs_%7C_AI_coding_agents-8A2BE2)
+
 Guidelines for managing per-thread state in C++ libraries and programs, in a form that AI coding agents load
 on demand. They also serve human developers.
 
@@ -10,8 +16,8 @@ threads may come from OpenMP, C++ threads, POSIX threads, or a thread pool, may 
 and may never end before the process exits. The resulting defects are silent and depend on the compiler, the
 OpenMP runtime, and the form of the library.
 
-The guidelines are derived from an experimental study of these configurations (repository
-`ptstate-study`; paper in preparation). Each rule points to the findings that support it.
+The guidelines are derived from an experimental study of these configurations (see
+[Related projects](#related-projects)). Each rule points to the findings that support it.
 
 > **Status:** draft, not yet released. The rules may still change with the study.
 
@@ -52,6 +58,27 @@ make check CXX=clang++    # another OpenMP runtime
 make check TBB=1          # also oneTBB and the parallel algorithms
 ```
 
+## Related projects
+
+- [ptstate-study](https://github.com/DanielLangr/ptstate-study) — the experimental study from whose results
+  the guidelines are derived: its libraries, programs, experiment scripts, results, and the registry of
+  findings to which `evidence.md` refers. *Not yet available.*
+
+<!-- TODO: remove "Not yet available" once the study repository is public; check that the link works. -->
+
+## Publication and citing
+
+The guidelines and the study behind them are described in the following paper (in preparation):
+
+> D. Langr, "Managing Per-Thread State in C++ Across Threading APIs and Implementations: An Experimental Study
+> and Guidelines," arXiv preprint [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX), YYYY.
+> doi: [10.48550/arXiv.XXXX.XXXXX](https://doi.org/10.48550/arXiv.XXXX.XXXXX)
+
+<!-- TODO: replace XXXX.XXXXX and YYYY once the preprint is posted; add the BibTeX entry as in the study
+     repository; replace the preprint with the journal reference after publication. -->
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT No Attribution (MIT-0), see [LICENSE](LICENSE). The instruction file, the skills, and their code may be
+copied into other projects and adapted there without a copyright notice. If the guidelines are useful in your
+work, please cite the paper above.
