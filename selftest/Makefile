@@ -3,18 +3,22 @@
 #
 #   make check                 with the default compiler
 #   make check CXX=clang++     another compiler and OpenMP runtime (guideline T1)
+#   make check OPENMP=-qopenmp the option that enables OpenMP, if it is not -fopenmp
 #   make check TBB=1           also the scenarios with oneTBB and the parallel algorithms
 #   make check RUN=valgrind    run every scenario under a memory checker
 #
 # The binaries go to build/ (ignored by Git); use another B= to keep several builds.
 
 CXX ?= c++
-CXXFLAGS ?= -std=c++17 -O2 -g -Wall -Wextra -fopenmp
+CXXFLAGS ?= -std=c++17 -O2 -g -Wall -Wextra
+OPENMP ?= -fopenmp
 RUN ?=
 B ?= build
 S := ../skills
+# FLAGS, not CXXFLAGS, is extended here, so that CXXFLAGS given on the command line does not drop the rest.
+FLAGS := $(CXXFLAGS) $(OPENMP)
 ifdef TBB
-CXXFLAGS += -DPTSTATE_TEST_TBB
+FLAGS += -DPTSTATE_TEST_TBB
 LDLIBS += -ltbb
 endif
 LDLIBS += -pthread
@@ -27,19 +31,19 @@ $B:
 	mkdir -p $B
 
 $B/scen_mylib: $S/ptstate-tests/scenarios.cpp $S/ptstate-tests/config_example.hpp $S/ptstate-library/mylib.cpp $S/ptstate-library/mylib.hpp | $B
-	$(CXX) $(CXXFLAGS) -I$S/ptstate-library -I$S/ptstate-tests -DPTSTATE_TEST_CONFIG='"config_example.hpp"' \
+	$(CXX) $(FLAGS) -I$S/ptstate-library -I$S/ptstate-tests -DPTSTATE_TEST_CONFIG='"config_example.hpp"' \
 	  $S/ptstate-tests/scenarios.cpp $S/ptstate-library/mylib.cpp -o $@ $(LDLIBS)
 
 $B/scen_adapter: $S/ptstate-tests/scenarios.cpp config_adapter.hpp $S/ptstate-adapter/adapter.cpp $S/ptstate-adapter/adapter.hpp xlib.cpp xlib.h | $B
-	$(CXX) $(CXXFLAGS) -I. -I$S/ptstate-adapter -DPTSTATE_TEST_CONFIG='"config_adapter.hpp"' \
+	$(CXX) $(FLAGS) -I. -I$S/ptstate-adapter -DPTSTATE_TEST_CONFIG='"config_adapter.hpp"' \
 	  $S/ptstate-tests/scenarios.cpp $S/ptstate-adapter/adapter.cpp xlib.cpp -o $@ $(LDLIBS)
 
 $B/scen_scope: $S/ptstate-tests/scenarios.cpp config_scope.hpp ylib.cpp ylib.h | $B
-	$(CXX) $(CXXFLAGS) -I. -DPTSTATE_TEST_CONFIG='"config_scope.hpp"' \
+	$(CXX) $(FLAGS) -I. -DPTSTATE_TEST_CONFIG='"config_scope.hpp"' \
 	  $S/ptstate-tests/scenarios.cpp ylib.cpp -o $@ $(LDLIBS)
 
 $B/scope_test: scope_test.cpp $S/ptstate-adapter/thread_scope.hpp ylib.cpp ylib.h | $B
-	$(CXX) $(CXXFLAGS) -I. -I$S/ptstate-adapter scope_test.cpp ylib.cpp -o $@ $(LDLIBS)
+	$(CXX) $(FLAGS) -I. -I$S/ptstate-adapter scope_test.cpp ylib.cpp -o $@ $(LDLIBS)
 
 check: all
 	@fail=0; \

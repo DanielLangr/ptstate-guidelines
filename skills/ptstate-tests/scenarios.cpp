@@ -59,7 +59,10 @@ void work(long n = 100) {
 // ---- scenarios that end in main with no thread inside the library ----------------------------------------
 
 #ifdef _OPENMP
-void omp_region(int threads) {
+// Not inlined on purpose: with Clang and icpx, a parallel region with a num_threads clause fails after
+// omp_pause_resource_all(omp_pause_hard) if it is compiled into the function that called the pause, because
+// that function keeps using the thread number that it obtained from the runtime before the pause.
+[[gnu::noinline]] void omp_region(int threads) {
 #pragma omp parallel num_threads(threads)
   work();
 }
@@ -104,7 +107,7 @@ void omp_tasks() {  // tasks with scheduling points
   }
 }
 
-void omp_pause() {  // the workers are ended between the regions (P4)
+void omp_pause() {  // the workers are ended between the regions (P4); no OpenMP construct in this function
   omp_region(4);
   omp_pause_resource_all(omp_pause_hard);
   omp_region(4);
