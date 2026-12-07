@@ -35,10 +35,16 @@ The guidelines are derived from an experimental study of these configurations (s
 
 ## Use in a project
 
-1. Append the content of `AGENTS.md` to the instruction file of the project (`AGENTS.md`, `CLAUDE.md`, or
-   what the agent in use reads), or reference it from there.
-2. Copy the directories under `skills/` to where the agent looks for skills (for example `.claude/skills/`),
-   together with `evidence.md`.
+The guidelines are plain Markdown and standard C++ and are not tied to a particular agent or model. The
+instruction file follows the `AGENTS.md` convention, and each skill is a directory with a `SKILL.md` file in
+the Agent Skills format (a `name` and a `description` in the header, instructions below, code next to it).
+
+1. Append the content of `AGENTS.md` to the instruction file that the agent in use reads (`AGENTS.md` for
+   most agents; some read a file of their own name), or reference it from there.
+2. Copy the directories under `skills/`, together with `evidence.md`, to where the agent looks for skills;
+   see its documentation for the location.
+3. For an agent without a skill mechanism, copy the directories anywhere in the project and add their path to
+   the instruction file. The agent then opens `SKILL.md` of the skill that a rule names, as an ordinary file.
 
 An agent that works on code without per-thread state then reads only the short instruction file. The skills
 are loaded when a task involves per-thread state.
@@ -62,9 +68,7 @@ make check TBB=1          # also oneTBB and the parallel algorithms
 
 - [ptstate-study](https://github.com/DanielLangr/ptstate-study) — the experimental study from whose results
   the guidelines are derived: its libraries, programs, experiment scripts, results, and the registry of
-  findings to which `evidence.md` refers. *Not yet available.*
-
-<!-- TODO: remove "Not yet available" once the study repository is public; check that the link works. -->
+  findings to which `evidence.md` refers.
 
 ## Publication and citing
 

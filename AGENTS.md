@@ -50,3 +50,6 @@ reused for unrelated work, and never end before the process exits.
 - T3 Count created and released states; leak checkers miss states left in running threads.
 
 Review existing code with skill `ptstate-review`. Evidence for each rule: `evidence.md`.
+
+A skill named above is a directory of that name with a `SKILL.md` file and code; where skills are not loaded
+automatically, find the directory in the project and read the file.
