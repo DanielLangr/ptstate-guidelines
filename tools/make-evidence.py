@@ -36,7 +36,7 @@ RULES = [
     ("P5", "Set per-thread execution state in the threads that need it", ["F8.1", "F8.2"]),
     ("T1", "Test with more than one OpenMP runtime", ["F1.2", "F1.3", "F1.5", "F7.2", "F8.2"]),
     ("T2", "Include the scenarios in which per-thread state fails", ["F5.1", "F5.3", "F5.5", "F5.8", "F5.11"]),
-    ("T3", "Count the states, do not only check for leaks", []),
+    ("T3", "Count the states, do not only check for leaks", ["F5.19"]),
 ]
 
 

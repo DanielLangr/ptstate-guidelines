@@ -136,5 +136,5 @@ do not edit by hand.
 
 ## T3: Count the states, do not only check for leaks
 
-- No finding in the registry yet.
+- **F5.19** A state that is left at the end of the process is not reported by Valgrind as definitely or indirectly lost. In the Valgrind runs in which states are left and none is lost by the recorded events, Valgrind reports such a block of the study's code only where a pointer was overwritten: the global table by a repeated global initialization, or the state by a repeated per-thread initialization that is not idempotent. In all other such runs it reports none; the left states are still reachable or possibly lost.
 
