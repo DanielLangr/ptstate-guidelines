@@ -15,7 +15,7 @@ import yaml
 RULES = [
     ("L1", "Provide an interface with explicit state", ["F6.2", "F9.1", "F9.6"]),
     ("L2", "Let the library own the state that it hides", ["F5.6", "F5.8", "F5.9", "F5.14", "F5.15", "F5.16"]),
-    ("L3", "Make the finalization optional, and state its precondition", ["F5.11", "F5.12"]),
+    ("L3", "Make the finalization optional, and state its precondition", ["F5.11", "F5.12", "F5.17", "F5.18"]),
     ("L4", "Let nothing that must happen depend on a thread-exit hook",
      ["F1.3", "F1.6", "F2.4", "F2.5", "F5.5", "F5.6", "F5.7"]),
     ("L5", "Destroy nothing during static destruction", ["F1.3", "F5.11", "F8.5", "F8.6"]),
@@ -31,7 +31,7 @@ RULES = [
      ["F3.3", "F3.4", "F4.1", "F4.2", "F4.3", "F4.4"]),
     ("P1", "Call required per-thread functions at the boundaries of API-level threads", ["F5.3", "F5.4", "F5.9"]),
     ("P2", "Wrap a library with per-thread functions in an adapter", ["F6.2", "F6.3"]),
-    ("P3", "Finalize libraries only when their precondition holds", ["F5.10", "F5.12"]),
+    ("P3", "Finalize libraries only when their precondition holds", ["F5.10", "F5.12", "F5.17", "F5.18"]),
     ("P4", "Use the means of the runtime to end its threads at a defined point", ["F1.4", "F1.6", "F1.7", "F1.8"]),
     ("P5", "Set per-thread execution state in the threads that need it", ["F8.1", "F8.2"]),
     ("T1", "Test with more than one OpenMP runtime", ["F1.2", "F1.3", "F1.5", "F7.2", "F8.2"]),

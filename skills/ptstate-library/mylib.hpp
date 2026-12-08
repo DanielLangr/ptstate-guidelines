@@ -23,6 +23,9 @@ double compute(double x);
 //   check this. Typically called at the end of main, after all threads that use the library have been
 //   joined or are idle workers of a pool.
 // Without the call nothing is lost: the states stay reachable from the library until the process ends.
+//   This holds because a State is only memory. If releasing a State had an external effect (writing out a
+//   buffer, merging a counter), the call would be required, and a function by which a thread makes the
+//   effect of its own state take place would have to be added for threads that cannot be joined before it.
 // The library can be used again after the call.
 // The states of threads that are still running when the process exits are intentionally left.
 void finalize();

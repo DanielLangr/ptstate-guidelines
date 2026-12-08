@@ -20,7 +20,8 @@ reused for unrelated work, and never end before the process exits.
 - L1 Offer functions that take the state as an argument, with create/release callable from any thread.
 - L2 The library owns hidden state: created at first use, kept in a registry, released at thread exit and by
   one process-level `finalize()`. Skill `ptstate-library`.
-- L3 `finalize()` is optional and allowed only while no other thread is inside the library; document both.
+- L3 `finalize()` is allowed only while no other thread is inside the library; it is optional unless
+  releasing a state has an external effect. Document both.
 - L4 Nothing that must happen depends on a thread-exit hook (destructor of a `thread_local` object or POSIX key).
 - L5 Destroy nothing during static destruction; tables, registries, and state containers are never-destroyed objects.
 - L6 Exported per-thread functions are idempotent, with no OpenMP construct and no global init inside.
@@ -38,7 +39,8 @@ reused for unrelated work, and never end before the process exits.
   where threads are out of reach; skip a thread that is already initialized.
 - P2 Wrap a library that needs per-thread calls in one adapter over its explicit-state interface. Skill
   `ptstate-adapter`.
-- P3 Finalize a library only when all its users are joined or idle; otherwise do not finalize.
+- P3 Finalize a library only when all its users are joined or idle; otherwise do not finalize. If the
+  finalization has an external effect, join or end the threads first (P4).
 - P4 End worker threads at a defined point with `omp_pause_resource_all(omp_pause_hard)` or `tbb::finalize`.
   Place a hard pause after the last use of OpenMP; code that uses OpenMP after it can crash. Skill
   `ptstate-adapter`.

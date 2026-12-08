@@ -26,6 +26,8 @@ do not edit by hand.
 
 - **F5.11** When the process ends while other threads still use the library, every strategy that destroys state during static destruction lets these threads use destroyed state (lazy thread_local object, POSIX key, tbb::enumerable_thread_specific, which crashes with oneTBB 2023.2); strategies that destroy nothing at process exit only leave state.
 - **F5.12** A process-level finalization that runs while other threads still use the library makes them use released state, with or without a generation counter (explicit, library-owned, and adapter strategies); only strategies whose finalization releases nothing that belongs to other threads stay correct.
+- **F5.17** When releasing a per-thread state has an external effect, the effect is lost exactly where states are not released: with all toolchains in all 17 scenarios for the strategies that never release the state of some thread (lazy pointer that is never freed; lazy state with a POSIX key destructor) and in 10 for init/fini with an orphaned "omp single"; for the lazy thread_local object in 13 scenarios with GCC and in 6 with Clang and icpx; and in no scenario for the thread_local state with an explicit reset. No configuration loses the effect while the same configuration without the effect releases all states.
+- **F5.18** The strategies that release the state by a call or together with a container lose an external effect only in exit scenarios: explicit init/fini in 4 of the 5 exit scenarios, the lazy pointer with an explicit cleanup, library-owned state with generations, and the adapter in all 5, with every toolchain; library-owned state without generations in 2 or 3, and enumerable_thread_specific in at most 2.
 
 ## L4: Let nothing that must happen depend on a thread-exit hook
 
@@ -101,6 +103,8 @@ do not edit by hand.
 
 - **F5.10** When a thread other than the main one calls exit(), every strategy that releases state per thread or in a process-level finalize leaves the main thread's state.
 - **F5.12** A process-level finalization that runs while other threads still use the library makes them use released state, with or without a generation counter (explicit, library-owned, and adapter strategies); only strategies whose finalization releases nothing that belongs to other threads stay correct.
+- **F5.17** When releasing a per-thread state has an external effect, the effect is lost exactly where states are not released: with all toolchains in all 17 scenarios for the strategies that never release the state of some thread (lazy pointer that is never freed; lazy state with a POSIX key destructor) and in 10 for init/fini with an orphaned "omp single"; for the lazy thread_local object in 13 scenarios with GCC and in 6 with Clang and icpx; and in no scenario for the thread_local state with an explicit reset. No configuration loses the effect while the same configuration without the effect releases all states.
+- **F5.18** The strategies that release the state by a call or together with a container lose an external effect only in exit scenarios: explicit init/fini in 4 of the 5 exit scenarios, the lazy pointer with an explicit cleanup, library-owned state with generations, and the adapter in all 5, with every toolchain; library-owned state without generations in 2 or 3, and enumerable_thread_specific in at most 2.
 
 ## P4: Use the means of the runtime to end its threads at a defined point
 

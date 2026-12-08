@@ -18,7 +18,8 @@ functions that allocate and free it; possibly a global init). Use the adapter (P
 2. Replace every direct call of the library in the program by a call of the adapter. Remove all calls of the
    library's per-thread and global init/finalize functions from the program.
 3. Call `finalize()` at most once per phase, and only when the precondition holds (P3): all threads that use
-   the adapter are joined or are idle workers of a pool. If you cannot show this, omit the call.
+   the adapter are joined or are idle workers of a pool. If you cannot show this, omit the call, unless
+   releasing a state of the library has an external effect (see "Exit paths").
 
 The adapter must be the only code that manages the states it owns. Other code may use the explicit-state
 interface with its own states; it does not interfere.
@@ -65,5 +66,10 @@ the tests with every toolchain.
 - `exit()` called from a thread other than the main one leaves the state of the main thread.
 - If threads may still be inside the library when the process exits, do not finalize; leaving state is
   correct, releasing it is not.
+- This holds where the states are only memory. If releasing a state has an external effect (output is
+  written, a counter is merged), omitting `finalize()` loses the effect. Make the precondition hold instead:
+  join the threads or end the workers (P4) before `finalize()`. For threads that cannot be ended, add a
+  function to the adapter that releases the state of the calling thread, and call it at the end of their
+  work.
 
 Evidence: `evidence.md`, rules P1 to P4, L6.

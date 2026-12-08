@@ -20,7 +20,10 @@ pool) with no per-thread calls by the program, and whose state can be released b
    and `Table`. Keep every element; each has a reason given in a "why" comment.
 4. **Document `finalize()` (L3)** with the text in `mylib.hpp`: optional, precondition "no other thread is
    inside the library", the library is usable afterwards, states of threads still running at process exit
-   are left on purpose.
+   are left on purpose. This holds where the states are only memory. If releasing a state has an external
+   effect (a buffer is written out, a counter is merged, something is unregistered), `finalize()` is
+   required: say so, and add a function by which a thread makes the effect of its own state take place,
+   for threads that are still running when the library is finalized or the process ends.
 5. **Keep the old per-thread functions working (L6)** if the library exported them: make them idempotent
    no-ops or thin wrappers (`thread_init()` may call `own_state()`; `thread_finalize()` may do nothing), with
    no OpenMP construct and no global initialization inside.
@@ -33,8 +36,10 @@ pool) with no per-thread calls by the program, and whose state can be released b
   `enumerable_thread_specific` with static storage.
 - The per-thread slot is a `thread_local` variable of a trivial type with constant initialization (L9). The
   object with a destructor (`Owner`) only releases memory early; it holds no pointer that the library needs.
-- An effect that must happen (flushing a buffer, merging a counter, unregistering) goes into `finalize()` or
-  an explicit function, never only into a destructor that runs at thread exit (L4).
+- An effect that must happen (flushing a buffer, merging a counter, unregistering) goes into `finalize()` and
+  into an explicit per-thread function, never only into a destructor that runs at thread exit (L3, L4). It
+  takes place only for the states that are released: the reference code loses it for every thread that is
+  still running when the process exits.
 - The global table is created at first use under a lock, not in an exported per-thread function and not in an
   OpenMP `single` construct (L6).
 - A compiled library keeps the management in one source file. In a header-only library, mark the variables
