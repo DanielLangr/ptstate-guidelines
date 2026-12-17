@@ -70,7 +70,7 @@ struct Owner {
     // address may belong to a newer state of another thread by now.
     if (slot.gen == generation.load(std::memory_order_acquire) && r.states.erase(slot.state) != 0)
       delete slot.state;
-    slot.state = nullptr;  // a later use in this thread creates a new state
+    slot.state = nullptr;  // a later use in this thread creates a new state, which only finalize() releases
   }
 };
 

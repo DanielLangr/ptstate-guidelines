@@ -48,13 +48,16 @@ pool) with no per-thread calls by the program, and whose state can be released b
 - A compiled library keeps the management in one source file. In a header-only library, mark the variables
   and functions `inline`; note that a static library linked into several shared libraries with hidden
   symbols then has one registry per copy, and each copy needs its own `finalize()` (L10).
-- Before a library is unloaded with `dlclose`, its `finalize()` must have been called (L10).
+- Before a library is unloaded with `dlclose`, its `finalize()` must have been called (L10). The registry,
+  which is never deleted, is lost by the unloading even then.
 
 ## Cost
 
-Besides the access time, L2 has two costs. States are kept until their thread ends or the library is
-finalized. A shared library is not unloaded by `dlclose` while a thread that used the hidden-state functions
-is running, because the `thread_local` object with a destructor keeps it loaded.
+Besides the access time, L2 has the following costs. States are kept until their thread ends or the library
+is finalized. A state that a thread creates after its `Owner` object was destroyed, in a call from the
+destructor of a `thread_local` object that is destroyed later, is released only by `finalize()`. A shared
+library is not unloaded by `dlclose` while a thread that used the hidden-state functions is running, because
+the `thread_local` object with a destructor keeps it loaded.
 
 One access through `own_state()` reads one atomic counter and one thread-local variable. Measured: 2.4 to
 2.7 ns in an executable, 3.8 to 6.9 ns in a shared library (x86-64), against 1.1 to 1.4 ns for a pointer

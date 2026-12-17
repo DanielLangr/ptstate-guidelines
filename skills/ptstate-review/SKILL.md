@@ -38,7 +38,7 @@ per-thread action.
 | 16 | Per-thread calls of a library spread over a program, or done by a oneTBB task scheduler observer | missed threads, repeated global init with nested libraries; the observer does not see every worker exit | P1, P2 |
 | 17 | A static library with per-thread state linked into several shared libraries with hidden symbols | every thread has one state per copy; each copy needs its own finalization | L10 |
 | 18 | A library that assumes its parallel regions are nested in those of its caller, or a particular OpenMP runtime | the runtime is chosen at load time; a second runtime creates a full team | L10 |
-| 19 | `dlclose` of a library that has not been finalized | global data that the library never destroys are lost, and the finalization can no longer be called; with a POSIX key destructor, crash at thread exit (item 10) | L10 |
+| 19 | `dlclose` of a library | the finalization can no longer be called afterwards, so it must be called first; objects that the library never destroys, such as a registry of states, are lost by the unloading even then; with a POSIX key destructor, crash at thread exit (item 10) | L5, L10 |
 | 20 | Tests with one compiler, one parallel region, and a leak checker only | most of the defects above pass | T1 to T3 |
 
 ## 3. Report
