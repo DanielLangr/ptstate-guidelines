@@ -18,12 +18,13 @@ pool) with no per-thread calls by the program, and whose state can be released b
 3. **Add the hidden-state functions (L2)** only if callers need functions without a state argument. Copy
    the management part of [mylib.cpp](mylib.cpp) (interface in [mylib.hpp](mylib.hpp)) and replace `State`
    and `Table`. Keep every element; each has a reason given in a "why" comment.
-4. **Document `finalize()` (L3)** with the text in `mylib.hpp`: optional, precondition "no other thread is
-   inside the library", the library is usable afterwards, states of threads still running at process exit
-   are left on purpose. This holds where the states are only memory. If releasing a state has an external
-   effect (a buffer is written out, a counter is merged, something is unregistered), `finalize()` is
-   required: say so, and add a function by which a thread makes the effect of its own state take place,
-   for threads that are still running when the library is finalized or the process ends.
+4. **Document `finalize()` (L3)**: its precondition "no other thread is inside the library", and whether
+   the call is required. It is required unless releasing a state only frees memory. If releasing a state
+   has an external effect (a buffer is written out, a counter is merged, something is unregistered), say
+   that the call is required, and add a function by which a thread makes the effect of its own state take
+   place, for threads that are still running when the library is finalized or the process ends. Where the
+   states are only memory, the call may be optional; use the text in `mylib.hpp`: the library is usable
+   afterwards, and states of threads still running at process exit are left on purpose.
 5. **Keep the old per-thread functions working (L6)** if the library exported them: make them idempotent
    no-ops or thin wrappers (`thread_init()` may call `own_state()`; `thread_finalize()` may do nothing), with
    no OpenMP construct and no global initialization inside.
@@ -40,6 +41,8 @@ pool) with no per-thread calls by the program, and whose state can be released b
   into an explicit per-thread function, never only into a destructor that runs at thread exit (L3, L4). It
   takes place only for the states that are released: the reference code loses it for every thread that is
   still running when the process exits.
+- The destructor of the state type does not call functions that call `own_state()` or `finalize()`: it runs
+  while the states are being released and the registry is locked.
 - The global table is created at first use under a lock, not in an exported per-thread function and not in an
   OpenMP `single` construct (L6).
 - A compiled library keeps the management in one source file. In a header-only library, mark the variables
@@ -48,6 +51,10 @@ pool) with no per-thread calls by the program, and whose state can be released b
 - Before a library is unloaded with `dlclose`, its `finalize()` must have been called (L10).
 
 ## Cost
+
+Besides the access time, L2 has two costs. States are kept until their thread ends or the library is
+finalized. A shared library is not unloaded by `dlclose` while a thread that used the hidden-state functions
+is running, because the `thread_local` object with a destructor keeps it loaded.
 
 One access through `own_state()` reads one atomic counter and one thread-local variable. Measured: 2.4 to
 2.7 ns in an executable, 3.8 to 6.9 ns in a shared library (x86-64), against 1.1 to 1.4 ns for a pointer

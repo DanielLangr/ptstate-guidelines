@@ -20,10 +20,11 @@ reused for unrelated work, and never end before the process exits.
 - L1 Offer functions that take the state as an argument, with create/release callable from any thread.
 - L2 The library owns hidden state: created at first use, kept in a registry, released at thread exit and by
   one process-level `finalize()`. Skill `ptstate-library`.
-- L3 `finalize()` is allowed only while no other thread is inside the library; it is optional unless
-  releasing a state has an external effect. Document both.
+- L3 `finalize()` is allowed only while no other thread is inside the library; it is required unless
+  releasing a state only frees memory. Document both.
 - L4 Nothing that must happen depends on a thread-exit hook (destructor of a `thread_local` object or POSIX key).
-- L5 Destroy nothing during static destruction; tables, registries, and state containers are never-destroyed objects.
+- L5 Destroy nothing during static destruction; tables, registries, and state containers are never-destroyed
+  objects whose contents only `finalize()` releases.
 - L6 Exported per-thread functions are idempotent, with no OpenMP construct and no global init inside.
 - L7 Keep no state of an API-level thread or task in thread-local storage: pass it, or reset it at every
   start. Hold no reference into thread-local data across a task scheduling point.

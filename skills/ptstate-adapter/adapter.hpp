@@ -7,7 +7,8 @@ namespace xlib_adapter {
 
 double compute(double x);  // callable from any thread
 
-// Optional. Releases the states of all threads and the global data of the library.
+// Releases the states of all threads and the global data of the library. Optional if releasing a state of
+// the library only frees memory; required otherwise.
 // Precondition: no other thread is inside the adapter (P3). The adapter can be used again afterwards.
 void finalize();
 

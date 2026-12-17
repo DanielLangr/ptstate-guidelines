@@ -22,6 +22,8 @@ struct Table {  // global data, read-only after its construction
 };
 }  // namespace
 
+// why a restriction on ~State: it runs while the states are being released and the registry is locked (at
+// thread exit and in finalize()), so it must not call functions that call own_state() or finalize().
 struct State {  // scratch data of one thread
   std::vector<double> scratch;
   State() : scratch(16) { n_states.fetch_add(1, std::memory_order_relaxed); }

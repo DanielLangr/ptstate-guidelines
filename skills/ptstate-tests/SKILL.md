@@ -44,7 +44,7 @@ one compiler passes with almost every design. These tests use the library the wa
 | `exit_running` | threads still use the library while the process exits, without clean-up |
 | `exit_in_thread` | a thread other than the main one calls `exit` |
 
-The first ten end in `main` with no thread inside the library: they must give correct results and leave no
+The first eleven end in `main` with no thread inside the library: they must give correct results and leave no
 state. The last four are exit scenarios: they must not crash or compute wrong results, but states may be
 left (see L3 and P3). Disable `reuse_after_end` and the `late_use` scenarios in the configuration if the
 library does not promise them.

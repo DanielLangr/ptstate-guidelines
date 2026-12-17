@@ -14,10 +14,11 @@ double compute(State& s, double x);  // a State must not be used by two threads 
 
 // ---- L2: the same function with hidden state --------------------------------------------------------
 // Uses the state of the calling thread, which the library creates at the first use in the thread, owns,
-// and releases when the thread exits. No per-thread calls are needed.
+// and releases when the thread exits. No per-thread calls are needed. A shared library with these functions
+// is not unloaded by dlclose while a thread that used them is running.
 double compute(double x);
 
-// ---- L3: optional process-level finalization --------------------------------------------------------
+// ---- L3: process-level finalization (optional here, because a State is only memory) ------------------
 // Releases the library-owned states of ALL threads and the global table.
 // Precondition: no other thread is inside the library, now or until finalize() returns. The library cannot
 //   check this. Typically called at the end of main, after all threads that use the library have been

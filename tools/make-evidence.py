@@ -13,12 +13,14 @@ import yaml
 
 # Guideline -> (short title, identifiers of the supporting findings). Kept in step with the paper.
 RULES = [
-    ("L1", "Provide an interface with explicit state", ["F6.2", "F9.1", "F9.6"]),
-    ("L2", "Let the library own the state that it hides", ["F5.6", "F5.8", "F5.9", "F5.14", "F5.15", "F5.16"]),
-    ("L3", "Make the finalization optional, and state its precondition", ["F5.11", "F5.12", "F5.17", "F5.18"]),
+    ("L1", "Provide an interface with explicit state passing", ["F6.2", "F9.1", "F9.6"]),
+    ("L2", "Let the library own the state that it hides",
+     ["F3.3", "F5.6", "F5.8", "F5.9", "F5.14", "F5.15", "F5.16"]),
+    ("L3", "Require the finalization unless it frees only memory, and document its precondition",
+     ["F5.11", "F5.12", "F5.17", "F5.18"]),
     ("L4", "Let nothing that must happen depend on a thread-exit hook",
      ["F1.3", "F1.6", "F2.4", "F2.5", "F5.5", "F5.6", "F5.7"]),
-    ("L5", "Destroy nothing during static destruction", ["F1.3", "F5.11", "F8.5", "F8.6"]),
+    ("L5", "Destroy nothing during static destruction", ["F1.3", "F5.11", "F5.20", "F8.5", "F8.6"]),
     ("L6", "Keep exported per-thread functions idempotent and free of OpenMP constructs",
      ["F5.1", "F5.2", "F5.3", "F6.1", "F6.3"]),
     ("L7", "Do not keep state of an API-level thread or of a task in thread-local storage",
@@ -28,7 +30,7 @@ RULES = [
     ("L9", "Avoid mechanisms that are tied to a runtime or to the loader",
      ["F2.1", "F2.2", "F3.2", "F3.5", "F3.6", "F5.7", "F5.13", "F9.5"]),
     ("L10", "Assume neither a single copy of the library nor a particular runtime",
-     ["F3.3", "F3.4", "F4.1", "F4.2", "F4.3", "F4.4"]),
+     ["F3.3", "F3.4", "F4.1", "F4.2", "F4.3", "F4.4", "F5.20"]),
     ("P1", "Call required per-thread functions at the boundaries of API-level threads", ["F5.3", "F5.4", "F5.9"]),
     ("P2", "Wrap a library with per-thread functions in an adapter", ["F6.2", "F6.3"]),
     ("P3", "Finalize libraries only when their precondition holds", ["F5.10", "F5.12", "F5.17", "F5.18"]),
