@@ -19,7 +19,8 @@ OpenMP runtime, and the form of the library.
 The guidelines are derived from an experimental study of these configurations (see
 [Related projects](#related-projects)). Each rule points to the findings that support it.
 
-> **Status:** draft, not yet released. The rules may still change with the study.
+**Versions.** Version 0.1 (tag `v0.1`) is the one evaluated with coding agents in the paper (see below);
+later versions add to it and correct it, as their commit messages state.
 
 ## Contents
 
@@ -72,14 +73,16 @@ make check TBB=1          # also oneTBB and the parallel algorithms
 
 ## Publication and citing
 
-The guidelines and the study behind them are described in the following paper (in preparation):
+The guidelines and the study behind them are described in the following paper, which is under review:
 
 > D. Langr, "Managing Per-Thread State in C++ Across Threading APIs and Implementations: An Experimental Study
-> and Guidelines," arXiv preprint [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX), YYYY.
-> doi: [10.48550/arXiv.XXXX.XXXXX](https://doi.org/10.48550/arXiv.XXXX.XXXXX)
+> and Guidelines."
 
-<!-- TODO: replace XXXX.XXXXX and YYYY once the preprint is posted; add the BibTeX entry as in the study
-     repository; replace the preprint with the journal reference after publication. -->
+The reference will be given here once the paper is available.
+
+<!-- After posting the preprint: add its reference (arXiv identifier, year, DOI 10.48550/arXiv.<id>) and a
+     BibTeX entry as in the study repository; after publication: the journal reference; and the DOI of the
+     archived versions of this repository (Zenodo). -->
 
 ## License
 
