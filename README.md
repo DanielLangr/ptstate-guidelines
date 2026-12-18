@@ -65,6 +65,10 @@ make check CXX=clang++    # another OpenMP runtime
 make check TBB=1          # also oneTBB and the parallel algorithms
 ```
 
+Besides the test scenarios of `skills/ptstate-tests`, it checks the thread scope of the adapter skill and the
+limit of the library-owned state stated in the library skill (a state created after the thread's `Owner`
+object was destroyed is released only by `finalize()`).
+
 ## Related projects
 
 - [ptstate-study](https://github.com/DanielLangr/ptstate-study) — the experimental study from whose results

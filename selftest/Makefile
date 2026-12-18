@@ -23,7 +23,7 @@ LDLIBS += -ltbb
 endif
 LDLIBS += -pthread
 
-BINS := $B/scen_mylib $B/scen_adapter $B/scen_scope $B/scope_test
+BINS := $B/scen_mylib $B/scen_adapter $B/scen_scope $B/scope_test $B/late_state_test
 
 all: $(BINS)
 
@@ -45,6 +45,9 @@ $B/scen_scope: $S/ptstate-tests/scenarios.cpp config_scope.hpp ylib.cpp ylib.h |
 $B/scope_test: scope_test.cpp $S/ptstate-adapter/thread_scope.hpp ylib.cpp ylib.h | $B
 	$(CXX) $(FLAGS) -I. -I$S/ptstate-adapter scope_test.cpp ylib.cpp -o $@ $(LDLIBS)
 
+$B/late_state_test: late_state_test.cpp $S/ptstate-library/mylib.cpp $S/ptstate-library/mylib.hpp | $B
+	$(CXX) $(FLAGS) -I$S/ptstate-library late_state_test.cpp $S/ptstate-library/mylib.cpp -o $@ $(LDLIBS)
+
 check: all
 	@fail=0; \
 	for b in $B/scen_mylib $B/scen_adapter $B/scen_scope; do \
@@ -53,7 +56,9 @@ check: all
 	    if [ $$r -eq 0 ]; then echo "ok    $$b $$s"; else echo "FAIL  $$b $$s (status $$r)"; cat $B/out.txt; fail=1; fi; \
 	  done; \
 	done; \
-	if timeout 120 $(RUN) $B/scope_test; then echo "ok    $B/scope_test"; else echo "FAIL  $B/scope_test"; fail=1; fi; \
+	for t in $B/scope_test $B/late_state_test; do \
+	  if timeout 120 $(RUN) $$t; then echo "ok    $$t"; else echo "FAIL  $$t"; fail=1; fi; \
+	done; \
 	exit $$fail
 
 .PHONY: all check
