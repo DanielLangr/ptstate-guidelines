@@ -1,0 +1,36 @@
+{
+  "title": "ptstate-guidelines: Guidelines for Managing Per-Thread State in C++ Libraries and Programs",
+  "upload_type": "software",
+  "description": "<p>Guidelines for managing per-thread state in C++ libraries and programs, in a form that AI coding agents load on demand (an AGENTS.md instruction file and Agent Skills). They also serve human developers. Per-thread state is thread-local data together with the per-thread initialization and finalization that build and release it. The guidelines are derived from an experimental study of threading APIs and implementations; each rule points to the findings that support it.</p>\n<p>The changes of each version are listed in its <a href=\"https://github.com/DanielLangr/ptstate-guidelines/releases\">release notes</a>. Version 0.1 (<a href=\"https://doi.org/10.5281/zenodo.25342193\">10.5281/zenodo.25342193</a>) was evaluated with coding agents in the paper on the study.</p>",
+  "creators": [
+    {
+      "name": "Langr, Daniel",
+      "affiliation": "Czech Technical University in Prague",
+      "orcid": "0000-0001-9760-7068"
+    }
+  ],
+  "keywords": [
+    "C++",
+    "per-thread state",
+    "thread-local storage",
+    "OpenMP",
+    "threading",
+    "AI coding agents",
+    "guidelines"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DanielLangr/ptstate-guidelines",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25342206",
+      "relation": "isDerivedFrom",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}
